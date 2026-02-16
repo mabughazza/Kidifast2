@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f0b429">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الصائم الصغير">
+<title>مغامرة الصائم الصغير 🌙</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME VARIABLES ============ */
+:root,[data-theme="dark"]{
+  --bg:#0f1b3d;--bg2:#1a2951;--bg3:#243566;
+  --gold:#f0b429;--gold2:#fdd868;--gold3:#c98a00;
+  --teal:#38c9b0;--teal2:#7eecd9;
+  --rose:#e85d75;--green:#52d68a;--purple:#9b59b6;
+  --text:#f0e6d3;--muted:#a0b0cc;
+  --surf:rgba(255,255,255,0.07);--surf2:rgba(255,255,255,0.12);
+  --bdr:rgba(240,180,41,0.22);
+  --shadow:0 8px 32px rgba(0,0,0,0.4);
+  --r:18px;--font:'Tajawal',sans-serif;
+}
+[data-theme="light"]{
+  --bg:#fdf6e3;--bg2:#fff8e8;--bg3:#ffefc8;
+  --gold:#b07000;--gold2:#e8a800;--gold3:#7a4800;
+  --teal:#0a7a68;--teal2:#2aaa90;
+  --rose:#b02040;--green:#1a7a40;--purple:#6a3090;
+  --text:#2a1800;--muted:#7a5820;
+  --surf:rgba(0,0,0,0.07);--surf2:rgba(0,0,0,0.12);
+  --bdr:rgba(176,112,0,0.28);
+  --shadow:0 8px 24px rgba(0,0,0,0.12);
+}
+[data-theme="girls"]{
+  --bg:#1a0830;--bg2:#2a1048;--bg3:#3a1860;
+  --gold:#ff70b8;--gold2:#ffb8e0;--gold3:#cc2888;
+  --teal:#c050e0;--teal2:#e090f8;
+  --rose:#ff3888;--green:#a855f7;--purple:#e040fb;
+  --text:#fce4f8;--muted:#d0a0e0;
+  --surf:rgba(255,80,180,0.09);--surf2:rgba(255,80,180,0.15);
+  --bdr:rgba(255,112,184,0.28);
+  --shadow:0 8px 32px rgba(150,0,80,0.4);
+}
+[data-theme="boys"]{
+  --bg:#030f20;--bg2:#0a1f3a;--bg3:#112d55;
+  --gold:#40aaff;--gold2:#80ccff;--gold3:#1878cc;
+  --teal:#00e8ff;--teal2:#60f4ff;
+  --rose:#ff6030;--green:#00e670;--purple:#7060ff;
+  --text:#e0f0ff;--muted:#88aad0;
+  --surf:rgba(40,150,255,0.09);--surf2:rgba(40,150,255,0.15);
+  --bdr:rgba(40,170,255,0.28);
+  --shadow:0 8px 32px rgba(0,30,80,0.5);
+}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--text);
+  direction:rtl;text-align:right;min-height:100vh;
+  overflow-x:hidden;-webkit-tap-highlight-color:transparent;user-select:none;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,0.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 40% 60%,rgba(255,255,255,0.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 60% 20%,rgba(255,255,255,0.6) 0%,transparent 100%),
+    radial-gradient(1px 1px at 80% 70%,rgba(255,255,255,0.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 15% 80%,rgba(240,180,41,0.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 70% 40%,rgba(56,201,176,0.3) 0%,transparent 100%);
+}
+[data-theme="light"] body::before{opacity:0.3}
+#app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;z-index:1;padding:0 0 80px}
+
+/* ============ SCREENS ============ */
+.screen{display:none;flex-direction:column;padding:20px 16px;min-height:calc(100vh - 80px);animation:fadeIn .2s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.screen-title{font-size:1.3rem;font-weight:900;color:var(--gold);margin-bottom:16px;text-align:center}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 20px;border-radius:var(--r);border:none;font-family:var(--font);
+  font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(0.95)}
+.btn-block{width:100%}
+.btn-lg{padding:16px 24px;font-size:1.1rem;border-radius:22px}
+.btn-sm{padding:8px 14px;font-size:0.85rem;border-radius:12px}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold3));color:#fff;box-shadow:0 4px 16px rgba(0,0,0,0.3)}
+.btn-gold:hover{filter:brightness(1.1)}
+.btn-teal{background:linear-gradient(135deg,var(--teal),#0ea58e);color:#fff}
+.btn-rose{background:linear-gradient(135deg,var(--rose),#b02040);color:#fff}
+.btn-ghost{background:var(--surf);color:var(--text);border:1px solid var(--bdr)}
+.btn-outline{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn-disabled{opacity:0.5;pointer-events:none}
+[data-theme="light"] .btn-gold{color:#1a0800}
+[data-theme="boys"] .btn-teal{color:#030f20}
+
+/* ============ CARDS ============ */
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:16px}
+.card-gold{border-color:var(--gold);background:rgba(240,180,41,0.08)}
+
+/* ============ FORMS ============ */
+input,textarea,select{
+  width:100%;padding:12px 14px;background:var(--surf);border:1.5px solid var(--bdr);
+  border-radius:12px;color:var(--text);font-family:var(--font);font-size:1rem;
+  outline:none;transition:border-color .2s;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+select option{background:var(--bg2);color:var(--text)}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;height:6px;border-radius:3px;
+  background:var(--surf2);padding:0;border:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+  background:var(--gold);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* ============ UTILS ============ */
+.hidden{display:none!important}
+.flex{display:flex;align-items:center}
+.flex-col{display:flex;flex-direction:column}
+.gap-8{gap:8px}.gap-12{gap:12px}.gap-16{gap:16px}
+.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-20{margin-top:20px}
+.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}
+.text-center{text-align:center}
+.text-sm{font-size:0.9rem}
+.text-xs{font-size:0.75rem}
+.text-muted{color:var(--muted)}
+.bold{font-weight:700}
+.text-gold{color:var(--gold)}
+
+/* ============ WELCOME ============ */
+.welcome-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:20px 0}
+.welcome-moon{font-size:5rem;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.welcome-title{font-size:2.2rem;font-weight:900;font-family:'Amiri',serif;line-height:1.2;color:var(--gold)}
+.welcome-sub{color:var(--muted);font-size:1rem}
+.existing-profile-btn{
+  background:var(--surf);border:1.5px solid var(--bdr);border-radius:16px;
+  padding:12px 16px;display:flex;align-items:center;gap:12px;width:100%;
+  color:var(--text);font-family:var(--font);font-size:1rem;font-weight:700;cursor:pointer;
+}
+.existing-profile-btn:active{transform:scale(0.97)}
+
+/* ============ SETUP ============ */
+.setup-step{display:none;flex-direction:column;gap:12px;flex:1}
+.setup-step.active{display:flex}
+.step-header{text-align:center;margin-bottom:8px}
+.step-icon{font-size:3rem}
+.avatar-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.avatar-tab{flex-shrink:0;padding:4px 12px;border-radius:20px;border:1.5px solid var(--bdr);background:var(--surf);font-size:0.8rem;cursor:pointer;color:var(--muted);font-family:var(--font)}
+.avatar-tab.active{background:var(--gold);color:#fff;border-color:var(--gold)}
+.avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.avatar-btn{
+  aspect-ratio:1;background:var(--surf);border:2px solid var(--bdr);border-radius:12px;
+  font-size:1.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.avatar-btn.selected{border-color:var(--gold);background:rgba(240,180,41,0.15);transform:scale(1.1)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-btn{
+  background:var(--surf);border:2px solid var(--bdr);border-radius:14px;
+  padding:12px 8px;text-align:center;cursor:pointer;transition:all .15s;
+}
+.hero-btn.selected{border-color:var(--gold);background:rgba(240,180,41,0.15)}
+.hero-icon{font-size:1.8rem}
+.hero-name{font-weight:700;font-size:0.9rem;margin-top:4px}
+.hero-desc{font-size:0.75rem;color:var(--muted)}
+.color-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.color-swatch{
+  aspect-ratio:1;border-radius:50%;cursor:pointer;border:3px solid transparent;
+  transition:all .15s;min-height:36px;
+}
+.color-swatch.selected{border-color:white;transform:scale(1.2);box-shadow:0 0 10px rgba(255,255,255,0.5)}
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.diff-btn{
+  background:var(--surf);border:2px solid var(--bdr);border-radius:14px;
+  padding:14px 8px;text-align:center;cursor:pointer;transition:all .15s;
+}
+.diff-btn.selected{border-color:var(--gold);background:rgba(240,180,41,0.15)}
+.diff-icon{font-size:1.8rem}
+.diff-name{font-weight:700;margin-top:4px}
+.diff-sub{font-size:0.75rem;color:var(--muted)}
+.slider-row{display:flex;flex-direction:column;gap:6px}
+.slider-label{display:flex;justify-content:space-between;font-weight:700;font-size:0.95rem}
+.slider-val{color:var(--gold);font-weight:900}
+.total-info{text-align:center;padding:8px 12px;border-radius:12px;background:var(--surf);font-size:0.85rem;font-weight:700;color:var(--teal);margin-top:4px}
+
+/* ============ NAV ============ */
+#bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;
+  background:var(--bg2);border-top:1px solid var(--bdr);
+  display:none;grid-template-columns:repeat(5,1fr);z-index:100;
+  padding-bottom:env(safe-area-inset-bottom,0);
+}
+#bottom-nav.visible{display:grid}
+.nav-btn{
+  display:flex;flex-direction:column;align-items:center;padding:8px 4px;
+  background:none;border:none;color:var(--muted);font-family:var(--font);font-size:0.7rem;cursor:pointer;gap:2px;
+}
+.nav-btn.active{color:var(--gold)}
+.nav-icon{font-size:1.3rem}
+
+/* ============ HOME ============ */
+.home-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.home-avatar{font-size:2.8rem;cursor:pointer;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.3))}
+.home-greeting{font-size:0.85rem;color:var(--muted)}
+.home-name{font-size:1.3rem;font-weight:900}
+.day-badge{background:var(--gold);color:#fff;font-weight:900;padding:4px 12px;border-radius:20px;font-size:0.9rem;white-space:nowrap}
+.notif-prompt{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.timer-card{
+  background:linear-gradient(135deg,var(--bg2),var(--bg3));
+  border:2px solid var(--gold);border-radius:24px;padding:20px;
+  text-align:center;margin-bottom:16px;
+  box-shadow:0 0 30px rgba(240,180,41,0.15);
+}
+.timer-label{color:var(--muted);font-size:0.85rem;margin-bottom:4px}
+.timer-name{font-size:1.1rem;font-weight:700;color:var(--gold);margin-bottom:8px}
+.timer-display{font-size:3rem;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:2px;color:var(--text)}
+.timer-sub{color:var(--muted);font-size:0.85rem;margin-top:4px}
+.progress-wrap{margin-top:16px}
+.progress-labels{display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);margin-bottom:4px}
+.progress-track{height:8px;background:var(--surf);border-radius:4px;position:relative;overflow:visible}
+.progress-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s ease}
+.progress-marker{
+  position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;
+  background:var(--gold);border:2px solid var(--bg);transform:translateX(50%);transition:right .5s ease;
+}
+.bonus-card{background:var(--surf);border:1px solid var(--teal);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.mascot-bubble{background:var(--surf);border:1px solid var(--bdr);border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:0.9rem;max-width:85%;margin-bottom:12px}
+.deeds-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.deed-btn{
+  background:var(--surf);border:2px solid var(--bdr);border-radius:14px;
+  padding:10px 8px;text-align:center;cursor:pointer;transition:all .15s;font-family:var(--font);
+}
+.deed-btn.done{border-color:var(--green);background:rgba(82,214,138,0.12)}
+.deed-icon{font-size:1.4rem}
+.deed-name{font-size:0.78rem;font-weight:700;margin-top:3px}
+.deed-pts{font-size:0.7rem;color:var(--gold)}
+.quest-item{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:6px;font-family:var(--font)}
+.quest-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--bdr);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.75rem;font-weight:900}
+.quest-check.done{background:var(--green);border-color:var(--green);color:#fff}
+.quest-text{flex:1;font-size:0.9rem}
+.quest-pts{color:var(--gold);font-weight:700;font-size:0.85rem}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.section-title{font-weight:800;font-size:1rem}
+.section-badge{background:var(--gold);color:#fff;font-size:0.75rem;font-weight:700;padding:2px 8px;border-radius:10px}
+.quiz-banner{background:linear-gradient(135deg,rgba(240,180,41,0.1),rgba(56,201,176,0.1));border:2px solid var(--gold);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.today-status{background:var(--surf);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:0.9rem}
+.status-success{border:1.5px solid var(--green);background:rgba(82,214,138,0.08)}
+.status-pending{border:1.5px solid var(--gold)}
+.claim-btn{width:100%;margin-top:8px}
+.pts-popup{
+  position:fixed;font-size:1.3rem;font-weight:900;color:var(--gold);
+  pointer-events:none;z-index:9000;text-shadow:0 2px 8px rgba(0,0,0,0.5);
+  animation:ptsFly 1.2s ease forwards;
+}
+@keyframes ptsFly{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-80px) scale(1.3)}}
+.surprise-banner{
+  background:linear-gradient(135deg,rgba(240,180,41,0.2),rgba(232,93,117,0.15));
+  border:2px solid var(--gold);border-radius:16px;padding:12px 14px;
+  display:flex;align-items:center;gap:12px;margin-bottom:12px;
+}
+
+/* ============ PROGRESS ============ */
+.xp-wrap{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;padding:14px;margin-bottom:14px}
+.xp-header{display:flex;justify-content:space-between;margin-bottom:6px}
+.level-badge{background:var(--gold);color:#fff;padding:3px 10px;border-radius:10px;font-size:0.8rem;font-weight:700}
+.xp-track{height:10px;background:var(--surf2);border-radius:5px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.stat-card{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:12px;text-align:center}
+.stat-val{font-size:1.6rem;font-weight:900;color:var(--gold)}
+.stat-lbl{font-size:0.75rem;color:var(--muted);margin-top:2px}
+.journey-list{display:flex;flex-direction:column;gap:8px}
+.journey-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surf);border:1px solid var(--bdr)}
+.journey-item.done{border-color:var(--green);background:rgba(82,214,138,0.08)}
+.journey-item.current{border-color:var(--gold);background:rgba(240,180,41,0.1)}
+.journey-icon{font-size:1.5rem;width:36px;text-align:center}
+.journey-name{flex:1;font-weight:700}
+.journey-pts{font-size:0.8rem;color:var(--muted)}
+.achieve-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.achieve-card{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:10px 6px;text-align:center}
+.achieve-card.unlocked{border-color:var(--gold);background:rgba(240,180,41,0.1)}
+.achieve-icon{font-size:1.6rem}
+.achieve-name{font-size:0.72rem;font-weight:700;margin-top:3px}
+.achieve-desc{font-size:0.65rem;color:var(--muted)}
+
+/* ============ SHOP ============ */
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.shop-item{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;padding:14px;text-align:center}
+.shop-item.owned{border-color:var(--green);background:rgba(82,214,138,0.08)}
+.shop-icon{font-size:2.2rem}
+.shop-name{font-weight:700;font-size:0.9rem;margin-top:6px}
+.shop-desc{font-size:0.75rem;color:var(--muted);margin-top:3px}
+.shop-price{color:var(--gold);font-weight:900;margin-top:6px}
+
+/* ============ PROFILES ============ */
+.profile-card{display:flex;align-items:center;gap:12px;background:var(--surf);border:1.5px solid var(--bdr);border-radius:16px;padding:12px 14px;cursor:pointer;margin-bottom:8px;font-family:var(--font)}
+.profile-card.active-profile{border-color:var(--gold);background:rgba(240,180,41,0.1)}
+.profile-avatar{font-size:2.2rem}
+.profile-info{flex:1}
+.profile-name{font-weight:800;font-size:1rem}
+.profile-pts{color:var(--gold);font-size:0.85rem}
+.leaderboard-pos{font-size:1.4rem;font-weight:900}
+
+/* ============ CERTIFICATE ============ */
+.cert-frame{
+  background:linear-gradient(160deg,#1a2a5e,#0f1b3d,#1a0a3d);
+  border:3px solid var(--gold);border-radius:24px;padding:28px 20px;text-align:center;position:relative;overflow:hidden;
+}
+[data-theme="light"] .cert-frame{background:linear-gradient(160deg,#fff8d0,#fdf0b0,#fff8d0)}
+.cert-frame::before{content:'';position:absolute;inset:6px;border:1px solid rgba(240,180,41,0.3);border-radius:18px;pointer-events:none}
+.cert-title{font-family:'Amiri',serif;font-size:1.3rem;color:var(--gold);font-weight:700;margin-bottom:8px}
+.cert-name{font-size:2rem;font-weight:900;font-family:'Amiri',serif}
+.cert-level{display:inline-block;background:rgba(240,180,41,0.2);border:1px solid var(--gold);color:var(--gold);padding:3px 14px;border-radius:20px;font-size:0.85rem;margin:6px 0}
+.cert-row{display:flex;justify-content:center;gap:24px;font-size:1rem;font-weight:700;color:var(--teal);margin:10px 0}
+.cert-stamp{font-family:'Amiri',serif;font-size:0.9rem;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--bdr)}
+.cert-profile-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bdr);font-size:0.9rem}
+
+/* ============ PARENT ============ */
+.parent-lock{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:20px 0}
+.math-q{font-size:2rem;font-weight:900;background:var(--surf);padding:12px 24px;border-radius:14px;color:var(--gold)}
+
+/* ============ QUIZ ============ */
+.quiz-progress{height:6px;background:var(--surf);border-radius:3px;margin-bottom:14px;overflow:hidden}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px;transition:width .3s}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:0.85rem}
+.quiz-q{background:var(--surf);border:1.5px solid var(--bdr);border-radius:16px;padding:18px;font-size:1.1rem;font-weight:700;line-height:1.6;text-align:center;margin-bottom:16px}
+.quiz-opts{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{
+  background:var(--surf);border:2px solid var(--bdr);border-radius:14px;
+  padding:13px 16px;font-size:0.95rem;font-weight:600;color:var(--text);
+  font-family:var(--font);text-align:right;cursor:pointer;transition:all .2s;width:100%;
+}
+.quiz-opt:active{transform:scale(0.97)}
+.quiz-opt.correct{background:rgba(82,214,138,0.2);border-color:var(--green);color:var(--green)}
+.quiz-opt.wrong{background:rgba(232,93,117,0.2);border-color:var(--rose);color:var(--rose)}
+.quiz-opt:disabled{cursor:not-allowed;opacity:0.8}
+.quiz-feedback{margin-top:12px;padding:10px 14px;border-radius:12px;font-weight:700;text-align:center;font-size:0.95rem}
+.quiz-feedback.correct{background:rgba(82,214,138,0.15);color:var(--green);border:1px solid var(--green)}
+.quiz-feedback.wrong{background:rgba(232,93,117,0.15);color:var(--rose);border:1px solid var(--rose)}
+.quiz-result{text-align:center;padding:20px 0}
+.quiz-stars{font-size:2.5rem;margin-bottom:10px}
+.quiz-result-title{font-size:1.4rem;font-weight:900;color:var(--gold);margin-bottom:14px}
+.quiz-score-box{background:var(--surf);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:1rem;font-weight:700;margin-bottom:14px}
+
+/* ============ THEME PICKER ============ */
+.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.theme-btn{
+  border-radius:14px;padding:12px 6px;font-family:var(--font);font-size:0.8rem;
+  font-weight:700;cursor:pointer;border:2px solid transparent;transition:all .2s;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.theme-btn:active{transform:scale(0.95)}
+.theme-btn.active{border-color:white!important;transform:scale(1.05);box-shadow:0 4px 16px rgba(0,0,0,0.4)}
+.t-dark{background:linear-gradient(135deg,#1a2951,#0f1b3d);color:#f0e6d3}
+.t-light{background:linear-gradient(135deg,#fff8e0,#fdf8ee);color:#2a1800;border-color:#c07800}
+.t-girls{background:linear-gradient(135deg,#3a1860,#2a1048);color:#fce4f8}
+.t-boys{background:linear-gradient(135deg,#112d55,#030f20);color:#e0f0ff}
+.t-icon{font-size:1.5rem}
+
+/* ============ MODAL / OVERLAY ============ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;
+  display:flex;align-items:flex-end;justify-content:center;
+  animation:fadeIn .2s ease;
+}
+.modal-sheet{
+  background:var(--bg2);border-radius:24px 24px 0 0;padding:20px 16px 32px;
+  width:100%;max-width:480px;border-top:1px solid var(--bdr);
+  max-height:85vh;overflow-y:auto;
+}
+.modal-sheet.center{border-radius:24px;margin:auto;max-height:90vh}
+.modal-title{font-size:1.1rem;font-weight:800;color:var(--gold);margin-bottom:14px;text-align:center}
+.modal-handle{width:40px;height:4px;background:var(--surf2);border-radius:2px;margin:0 auto 16px}
+
+/* ============ TOAST ============ */
+#toast{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  background:var(--bg2);border:1px solid var(--gold);border-radius:20px;
+  padding:10px 20px;font-size:0.9rem;font-weight:700;z-index:9999;
+  white-space:nowrap;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  transition:all .3s;opacity:0;pointer-events:none;
+}
+#toast.show{opacity:1}
+
+/* ============ EID OVERLAYS ============ */
+.eid-overlay{position:fixed;inset:0;z-index:800;display:flex;align-items:center;justify-content:center;padding:20px}
+.eid-bg{background:rgba(0,0,0,0.9)}
+.eid-celebrate-bg{background:linear-gradient(135deg,#1a0a3d 0%,#0f1b3d 100%)}
+.eid-box{max-width:380px;width:100%;text-align:center;padding:28px 20px}
+.winner-card{background:linear-gradient(135deg,rgba(240,180,41,0.2),rgba(56,201,176,0.1));border:2px solid var(--gold);border-radius:20px;padding:18px;margin:14px 0}
+
+/* ============ CONFETTI PARTICLE ============ */
+.confetti-p{position:fixed;pointer-events:none;z-index:9998;border-radius:2px;animation:confFall linear forwards}
+@keyframes confFall{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* ============ PRINT ============ */
+@media print{
+  body *{visibility:hidden}
+  #screen-certificate,#screen-certificate *{visibility:visible}
+  #screen-certificate{position:fixed;top:0;left:0;right:0;bottom:0}
+  nav,.btn,button{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ======== WELCOME ======== -->
+<div id="screen-welcome" class="screen active">
+  <div class="welcome-wrap">
+    <div class="welcome-moon">🌙</div>
+    <h1 class="welcome-title">مغامرة<br>الصائم الصغير</h1>
+    <p class="welcome-sub">لعبة رمضان الأكثر متعةً للأطفال ✨</p>
+    <div id="existing-profiles" style="width:100%;max-width:300px;display:flex;flex-direction:column;gap:8px"></div>
+    <div style="width:100%;max-width:300px;display:flex;flex-direction:column;gap:10px">
+      <button class="btn btn-gold btn-lg btn-block" id="btn-start-new">🌟 ابدأ مغامرتك!</button>
+      <button class="btn btn-ghost btn-block" id="btn-theme-toggle">🎨 اختر المظهر</button>
+      <button id="install-btn" class="btn btn-outline btn-block hidden" id="btn-install">📲 ثبّت التطبيق</button>
+    </div>
+    <p class="text-xs text-muted">رمضان مبارك 1447 هـ 🤲</p>
+  </div>
+</div>
+
+<!-- ======== SETUP ======== -->
+<div id="screen-setup" class="screen">
+  <div class="flex gap-8 mb-12">
+    <button class="btn btn-ghost btn-sm" id="btn-back-welcome">← رجوع</button>
+    <div style="flex:1;text-align:center" class="bold text-gold">إنشاء ملفك 🌟</div>
+  </div>
+
+  <!-- Step 0: Name & Age -->
+  <div class="setup-step active" data-step="0">
+    <div class="step-header"><div class="step-icon">👋</div><h2>أهلاً بك!</h2><p class="text-muted text-sm">أخبرنا عنك</p></div>
+    <div class="flex-col gap-12">
+      <div><label class="bold text-sm mb-8">اسمك</label><input type="text" id="setup-name" placeholder="اكتب اسمك هنا..." maxlength="30" autocomplete="off" style="margin-top:6px"></div>
+      <div><label class="bold text-sm mb-8">عمرك</label><input type="number" id="setup-age" placeholder="عمرك..." min="3" max="16" value="8" style="margin-top:6px"></div>
+    </div>
+    <button class="btn btn-gold btn-lg btn-block mt-16" id="btn-step0-next">التالي ←</button>
+  </div>
+
+  <!-- Step 1: Avatar & Color -->
+  <div class="setup-step" data-step="1">
+    <div class="step-header"><div class="step-icon">🎭</div><h2>اختر شخصيتك</h2></div>
+    <div class="avatar-tabs" id="avatar-tabs"></div>
+    <div class="avatar-grid" id="avatar-grid"></div>
+    <div style="margin-top:14px"><div class="bold text-sm mb-8">لونك المفضل</div><div class="color-grid" id="color-grid"></div></div>
+    <button class="btn btn-gold btn-lg btn-block mt-16" id="btn-step1-next">التالي ←</button>
+  </div>
+
+  <!-- Step 2: Hero -->
+  <div class="setup-step" data-step="2">
+    <div class="step-header"><div class="step-icon">🦸</div><h2>اختر بطلك</h2></div>
+    <div class="hero-grid" id="hero-grid"></div>
+    <button class="btn btn-gold btn-lg btn-block mt-16" id="btn-step2-next">التالي ←</button>
+  </div>
+
+  <!-- Step 3: Difficulty -->
+  <div class="setup-step" data-step="3">
+    <div class="step-header"><div class="step-icon">⚡</div><h2>مستوى التحدي</h2></div>
+    <div class="diff-grid" id="diff-grid">
+      <div class="diff-btn selected" data-diff="easy" id="diff-easy"><div class="diff-icon">🌸</div><div class="diff-name">سهل</div><div class="diff-sub">للمبتدئين</div></div>
+      <div class="diff-btn" data-diff="normal" id="diff-normal"><div class="diff-icon">⭐</div><div class="diff-name">عادي</div><div class="diff-sub">للشجعان</div></div>
+      <div class="diff-btn" data-diff="hero" id="diff-hero"><div class="diff-icon">🏆</div><div class="diff-name">بطل</div><div class="diff-sub">للأبطال!</div></div>
+    </div>
+    <button class="btn btn-gold btn-lg btn-block mt-16" id="btn-step3-next">التالي ←</button>
+  </div>
+
+  <!-- Step 4: Plan Sliders -->
+  <div class="setup-step" data-step="4">
+    <div class="step-header"><div class="step-icon">🗓️</div><h2>خطتك لرمضان</h2><p class="text-muted text-sm">المجموع لا يتجاوز 30 يوماً تلقائياً</p></div>
+    <div class="flex-col gap-10">
+      <div class="card"><div class="slider-row"><div class="slider-label"><span>🕛 أيام الظهر</span><span class="slider-val" id="lbl-dhuhr">15 يوم</span></div><input type="range" id="sl-dhuhr" min="0" max="30" value="15" style="margin-top:6px"></div></div>
+      <div class="card"><div class="slider-row"><div class="slider-label"><span>🕒 أيام العصر</span><span class="slider-val" id="lbl-asr">10 يوم</span></div><input type="range" id="sl-asr" min="0" max="30" value="10" style="margin-top:6px"></div></div>
+      <div class="card"><div class="slider-row"><div class="slider-label"><span>🌅 أيام المغرب</span><span class="slider-val" id="lbl-maghrib">5 يوم</span></div><input type="range" id="sl-maghrib" min="0" max="30" value="5" style="margin-top:6px"></div></div>
+    </div>
+    <div class="total-info" id="total-info">✅ المجموع: 30 من أصل 30 يوماً</div>
+    <button class="btn btn-gold btn-lg btn-block mt-16" id="btn-step4-next">🎉 ابدأ رمضان!</button>
+  </div>
+</div>
+
+<!-- ======== HOME ======== -->
+<div id="screen-home" class="screen">
+  <div class="home-header">
+    <div class="home-avatar" id="h-avatar">🐉</div>
+    <div style="flex:1;min-width:0">
+      <div class="home-greeting" id="h-greeting">رمضان مبارك</div>
+      <div class="home-name" id="h-name">المغامر</div>
+    </div>
+    <div class="day-badge" id="h-day">يوم 1</div>
+  </div>
+  <div id="notif-prompt" class="notif-prompt hidden">
+    <span style="font-size:1.5rem">🔔</span>
+    <span style="flex:1;font-size:0.85rem">فعّل التنبيهات لتذكيرك بوقت الإفطار!</span>
+    <button class="btn btn-teal btn-sm" id="btn-notif">فعّل</button>
+  </div>
+  <div id="surprise-banner" class="surprise-banner hidden">
+    <span style="font-size:2rem">🎊</span>
+    <div><div class="bold">يوم المفاجأة!</div><div class="text-xs text-muted">نقاطك اليوم مضاعفة ×2 🎉</div></div>
+  </div>
+  <div id="today-status" class="today-status"></div>
+  <div class="timer-card">
+    <div class="timer-label">العد التنازلي حتى</div>
+    <div class="timer-name" id="timer-name">الهدف: الظهر</div>
+    <div class="timer-display" id="timer-main">00:00:00</div>
+    <div class="timer-sub" id="timer-sub">💪 أنت بطل!</div>
+    <div class="progress-wrap">
+      <div class="progress-labels"><span>الفجر</span><span>المغرب</span></div>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div><div class="progress-marker" id="prog-marker" style="right:50%"></div></div>
+    </div>
+  </div>
+  <div id="bonus-card" class="bonus-card hidden">
+    <div><div class="bold" style="font-size:0.9rem">🌟 بونص! حتى المغرب</div><div id="bonus-timer" class="text-sm" style="color:var(--teal)">00:00:00</div></div>
+    <button class="btn btn-teal btn-sm" id="btn-claim-maghrib">اطلب المكافأة!</button>
+  </div>
+  <div class="quiz-banner">
+    <div style="flex:1"><div class="bold">🧠 مسابقة اليوم</div><div class="text-xs text-muted">10 أسئلة رمضانية — اكسب نقاطاً!</div></div>
+    <button class="btn btn-gold btn-sm" id="btn-quiz">ابدأ!</button>
+  </div>
+  <div class="section-header mt-12"><div class="section-title">🌟 أعمالي الحسنة</div><div class="section-badge">+نقاط</div></div>
+  <div class="deeds-grid" id="deeds-grid"></div>
+  <div class="section-header mt-12"><div class="section-title">📜 مهام اليوم</div><div class="section-badge" id="quests-badge">0/7</div></div>
+  <div id="quest-list"></div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="btn btn-ghost" style="flex:1" id="btn-toggle-night">🌙 وضع الليل</button>
+    <button class="btn btn-ghost" style="flex:1" id="btn-to-cert">🏅 شهادتي</button>
+    <button class="btn btn-ghost" style="flex:1" id="btn-to-parent">🔒 الوالدين</button>
+  </div>
+</div>
+
+<!-- ======== PROGRESS ======== -->
+<div id="screen-progress" class="screen">
+  <div class="screen-title">🗺️ رحلتي في رمضان</div>
+  <div class="xp-wrap"><div class="xp-header"><span class="bold">مستواك</span><span class="level-badge" id="prog-level">مبتدئ 🌱</span></div><div class="xp-track"><div class="xp-fill" id="prog-xp" style="width:0%"></div></div><div class="text-xs text-muted mt-8" id="prog-xp-lbl">0 / 200 XP</div></div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-val" id="st-pts">0</div><div class="stat-lbl">مجموع النقاط</div></div>
+    <div class="stat-card"><div class="stat-val" id="st-streak">0🔥</div><div class="stat-lbl">أيام متتالية</div></div>
+    <div class="stat-card"><div class="stat-val" id="st-days">0</div><div class="stat-lbl">أيام ناجحة</div></div>
+    <div class="stat-card"><div class="stat-val" id="st-grace">3</div><div class="stat-lbl">رموز النعمة</div></div>
+  </div>
+  <div class="section-header"><div class="section-title">🗺️ رحلة المغامرة</div></div>
+  <div class="journey-list" id="journey-list"></div>
+  <div class="section-header mt-16"><div class="section-title">🏅 إنجازاتي</div></div>
+  <div class="achieve-grid" id="achieve-grid"></div>
+</div>
+
+<!-- ======== SHOP ======== -->
+<div id="screen-shop" class="screen">
+  <div class="screen-title">🏪 المتجر</div>
+  <div style="background:var(--surf);border:1.5px solid var(--gold);border-radius:14px;padding:10px 14px;text-align:center;margin-bottom:14px">
+    <span class="bold" style="font-size:1.1rem">💰 رصيدك: </span><span class="text-gold bold" style="font-size:1.3rem" id="shop-pts">0</span><span class="text-muted"> نقطة</span>
+  </div>
+  <div class="shop-grid" id="shop-grid"></div>
+</div>
+
+<!-- ======== PROFILES ======== -->
+<div id="screen-profiles" class="screen">
+  <div class="screen-title">👥 العائلة</div>
+  <div id="profiles-list"></div>
+  <div class="flex-col gap-8 mt-12">
+    <button class="btn btn-gold btn-block" id="btn-add-profile">➕ إضافة لاعب جديد</button>
+    <p class="text-xs text-muted text-center">تنافس بشكل ودي — كل النقاط محلية 🏠</p>
+  </div>
+</div>
+
+<!-- ======== QUIZ ======== -->
+<div id="screen-quiz" class="screen">
+  <div class="flex gap-8 mb-12"><button class="btn btn-ghost btn-sm" id="btn-quiz-back">← رجوع</button><div class="screen-title" style="flex:1;margin:0">🧠 مسابقة رمضان</div></div>
+  <div id="quiz-container"><div class="text-center" style="padding:40px 0"><div style="font-size:3rem">🌙</div><p>جاري التحميل...</p></div></div>
+</div>
+
+<!-- ======== CERTIFICATE ======== -->
+<div id="screen-certificate" class="screen">
+  <div class="flex gap-8 mb-12">
+    <button class="btn btn-ghost btn-sm" id="btn-cert-back">← رجوع</button>
+    <button class="btn btn-teal btn-sm" onclick="window.print()">🖨️ طباعة</button>
+  </div>
+  <div class="screen-title">📜 شهادة التقدير</div>
+  <div class="cert-frame">
+    <div style="font-size:2.5rem">🌙</div>
+    <div class="cert-title">شهادة صائم صغير متميز</div>
+    <div style="font-size:3rem;margin:8px 0" id="cert-avatar">🐉</div>
+    <div class="cert-name" id="cert-name">—</div>
+    <div class="cert-level" id="cert-level">—</div>
+    <div class="text-muted text-sm" style="margin:6px 0">أتم بنجاح</div>
+    <div style="font-size:1.8rem;font-weight:900;color:var(--gold)" id="cert-days">0 يوم</div>
+    <div class="text-muted text-sm">من رمضان المبارك 1447 هـ</div>
+    <div class="cert-row"><div><span id="cert-pts">0</span> نقطة</div><div><span id="cert-streak">0</span> يوم متتالي 🔥</div></div>
+    <div class="text-xs text-muted" id="cert-date"></div>
+    <div class="cert-stamp">بسم الله الرحمن الرحيم 🤲</div>
+  </div>
+  <div class="card mt-12"><div class="section-title mb-8">🏆 ترتيب العائلة</div><div id="cert-rankings"></div></div>
+  <button class="btn btn-ghost btn-block mt-12" id="btn-cert-gen-all">👥 شهادات الجميع</button>
+</div>
+
+<!-- ======== PARENT ======== -->
+<div id="screen-parent" class="screen">
+  <div class="flex gap-8 mb-12"><button class="btn btn-ghost btn-sm" id="btn-parent-back">← رجوع</button><div class="screen-title" style="flex:1;margin:0">🔒 منطقة الوالدين</div></div>
+  <div id="parent-lock" class="parent-lock">
+    <div style="font-size:4rem">🔐</div>
+    <h3>أجب على السؤال للدخول</h3>
+    <div class="math-q" id="math-q">؟ × ؟</div>
+    <input type="number" id="math-answer" placeholder="إجابتك..." style="max-width:200px;text-align:center;font-size:1.5rem">
+    <button class="btn btn-gold" id="btn-check-pin">دخول ←</button>
+  </div>
+  <div id="parent-content" class="hidden flex-col gap-12">
+    <!-- Theme Picker -->
+    <div class="card"><div class="section-title mb-8">🎨 المظهر</div><div class="theme-grid" id="theme-grid"></div></div>
+    <!-- Timetable -->
+    <div class="card"><div class="section-title mb-8">📊 تعديل جدول الإمساكية</div><p class="text-sm text-muted mb-8">الصق بيانات JSON لجدول الأوقات</p><textarea id="timetable-json" style="height:160px;font-size:0.72rem;direction:ltr"></textarea><button class="btn btn-teal btn-block mt-8" id="btn-save-timetable">💾 حفظ الجدول</button></div>
+    <!-- Custom Questions -->
+    <div class="card"><div class="section-title mb-8">🧠 أسئلة مخصصة للمسابقة</div>
+      <input id="cq-text" type="text" placeholder="نص السؤال..." maxlength="200" style="margin-bottom:6px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">
+        <input id="cq-a" type="text" placeholder="خيار 1" maxlength="80">
+        <input id="cq-b" type="text" placeholder="خيار 2" maxlength="80">
+        <input id="cq-c" type="text" placeholder="خيار 3" maxlength="80">
+        <input id="cq-d" type="text" placeholder="خيار 4" maxlength="80">
+      </div>
+      <select id="cq-correct" style="margin-bottom:8px">
+        <option value="0">✅ الإجابة الصحيحة: الخيار 1</option>
+        <option value="1">✅ الإجابة الصحيحة: الخيار 2</option>
+        <option value="2">✅ الإجابة الصحيحة: الخيار 3</option>
+        <option value="3">✅ الإجابة الصحيحة: الخيار 4</option>
+      </select>
+      <button class="btn btn-teal btn-block" id="btn-add-cq">➕ إضافة السؤال</button>
+      <div id="cq-list" class="mt-8"></div>
+    </div>
+    <!-- Eid confirm -->
+    <div class="card"><div class="section-title mb-8">🌙 تأكيد العيد يدوياً</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-gold" id="btn-eid-yes">🎉 العيد غداً!</button><button class="btn btn-ghost" id="btn-eid-no">📅 نكمل الثلاثين</button></div></div>
+    <!-- Reset -->
+    <div class="card"><div class="section-title mb-8">⚠️ خيارات متقدمة</div><button class="btn btn-rose btn-block" id="btn-reset">🔄 إعادة تعيين الشهر</button></div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<!-- ======== NAV ======== -->
+<nav id="bottom-nav">
+  <button class="nav-btn" data-screen="home" id="nav-home"><span class="nav-icon">🏠</span><span>الرئيسية</span></button>
+  <button class="nav-btn" data-screen="progress" id="nav-progress"><span class="nav-icon">🗺️</span><span>رحلتي</span></button>
+  <button class="nav-btn" data-screen="shop" id="nav-shop"><span class="nav-icon">🏪</span><span>المتجر</span></button>
+  <button class="nav-btn" data-screen="profiles" id="nav-profiles"><span class="nav-icon">👥</span><span>العائلة</span></button>
+  <button class="nav-btn" id="nav-settings"><span class="nav-icon">⚙️</span><span>الإعدادات</span></button>
+</nav>
+
+<!-- ======== THEME MODAL ======== -->
+<div id="modal-theme" class="modal-overlay hidden">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🎨 اختر المظهر</div>
+    <div class="theme-grid" id="theme-grid-modal"></div>
+    <button class="btn btn-gold btn-block mt-12" id="btn-close-theme">✓ حفظ</button>
+  </div>
+</div>
+
+<!-- ======== MODALS: ATE / CLAIM ======== -->
+<div id="modal-ate" class="modal-overlay hidden">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">💔 ماذا حدث؟</div>
+    <div class="flex-col gap-8">
+      <button class="btn btn-ghost btn-block" data-reason="thirsty">🥤 شربت ماء / جوعان جداً</button>
+      <button class="btn btn-ghost btn-block" data-reason="sick">🤒 كنت مريضاً</button>
+      <button class="btn btn-ghost btn-block" data-reason="forgot">😅 نسيت!</button>
+      <button class="btn btn-ghost btn-block" data-reason="tired">😴 تعبت</button>
+    </div>
+    <button class="btn btn-rose btn-block mt-12" id="btn-cancel-ate">إلغاء</button>
+  </div>
+</div>
+
+<!-- ======== MODAL: CHEST ======== -->
+<div id="modal-chest" class="modal-overlay hidden">
+  <div class="modal-sheet center" style="max-width:340px">
+    <div style="font-size:4rem;text-align:center;margin-bottom:8px">🎁</div>
+    <div class="modal-title">صندوق المكافأة!</div>
+    <div id="chest-content" class="text-center text-muted mb-12">مكافأة خاصة!</div>
+    <button class="btn btn-gold btn-block" id="btn-close-chest">🎉 رائع!</button>
+  </div>
+</div>
+
+<!-- ======== EID QUESTION ======== -->
+<div id="modal-eid-q" class="modal-overlay hidden eid-overlay eid-bg">
+  <div class="eid-box">
+    <div style="font-size:4rem">🌙✨</div>
+    <h2 style="color:var(--gold);margin:12px 0">هلال العيد</h2>
+    <p style="margin-bottom:20px;font-size:1.1rem">هل تم الإعلان أن غداً أول أيام عيد الفطر؟</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <button class="btn btn-gold" style="padding:16px;font-size:1rem" id="btn-eid-q-yes">🎉<br>نعم!<br>عيد غداً</button>
+      <button class="btn btn-ghost" style="padding:16px;font-size:1rem" id="btn-eid-q-no">📅<br>لا<br>نكمل الثلاثين</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======== EID CELEBRATION ======== -->
+<div id="modal-eid-cel" class="modal-overlay hidden eid-overlay eid-celebrate-bg">
+  <div class="eid-box">
+    <div style="font-size:5rem;animation:float 2s ease-in-out infinite">🌙</div>
+    <h1 style="font-size:2.2rem;color:var(--gold);margin:12px 0;font-family:'Amiri',serif">عيد مبارك</h1>
+    <p style="font-size:1.3rem;color:var(--teal);margin-bottom:6px">وكل عام وأنتم بخير 🎊</p>
+    <p style="font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:16px">أتممتم شهر رمضان المبارك بنجاح!</p>
+    <div class="winner-card">
+      <div style="font-size:1.8rem">🏆</div>
+      <div style="font-weight:700;color:var(--gold)">بطل رمضان</div>
+      <div id="winner-avatar" style="font-size:3rem;margin:6px 0">🐉</div>
+      <div id="winner-name" style="font-size:1.5rem;font-weight:900">—</div>
+      <div id="winner-pts" style="color:var(--teal);margin-top:4px">0 نقطة</div>
+    </div>
+    <div class="flex-col gap-8 mt-12">
+      <button class="btn btn-gold btn-block" id="btn-eid-cert">📜 احصل على شهادتك</button>
+      <button class="btn btn-ghost btn-block" id="btn-eid-close">مشاهدة القائمة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======== TOAST ======== -->
+<div id="toast"></div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const AVATAR_GROUPS = [
+  { label:'أولاد', avatars:['🧒','👦','🧑','👲','😎','🧔','🙋‍♂️','🤴'] },
+  { label:'بنات', avatars:['👧','👩','🧕','👸','💁‍♀️','🙋‍♀️','🧏‍♀️','🤶'] },
+  { label:'حيوانات', avatars:['🦁','🐯','🐼','🦊','🐸','🐨','🐰','🦋'] },
+  { label:'مغامرة', avatars:['🐉','🦄','⭐','🌙','🚀','💎','🏆','🌟'] }
+];
+const HEROES = [
+  {id:'princess', name:'أميرة',      icon:'👸',  desc:'شجاعة وحكيمة'},
+  {id:'fairy',    name:'جنية النور', icon:'🧚‍♀️', desc:'تنثر السعادة'},
+  {id:'sorceress',name:'ساحرة الخير',icon:'🧙‍♀️', desc:'حكيمة ومبدعة'},
+  {id:'archer',   name:'رامية النور',icon:'🏹',  desc:'دقيقة وصادقة'},
+  {id:'sciF',     name:'عالِمة',     icon:'👩‍🔬', desc:'ذكية ومبتكرة'},
+  {id:'knight',   name:'فارس',       icon:'⚔️',  desc:'قوي وصادق'},
+  {id:'explorer', name:'مستكشف',     icon:'🗺️',  desc:'يحب المغامرة'},
+  {id:'astronaut',name:'رائد فضاء',  icon:'🚀',  desc:'يصل للنجوم'},
+  {id:'scientist',name:'عالِم',      icon:'🔬',  desc:'ذكي ومبدع'},
+  {id:'captain',  name:'قائد',       icon:'🦸',  desc:'شجاع وقائد'}
+];
+const COLORS = ['#f0b429','#38c9b0','#e85d75','#9b59b6','#3498db','#e67e22','#2ecc71','#e74c3c','#1abc9c','#f39c12','#8e44ad','#ff70b8'];
+const LEVELS = [{name:'مبتدئ 🌱',t:0},{name:'شجاع ⭐',t:200},{name:'بطل 🏆',t:500},{name:'أسطورة 👑',t:1000},{name:'رمضاني 🌙',t:2000}];
+const DEEDS = [
+  {id:'quran',   name:'قرأت القرآن',      icon:'📖', pts:20},
+  {id:'pray',    name:'صليت الجماعة',     icon:'🕌', pts:25},
+  {id:'suhoor',  name:'أكلت السحور',      icon:'🌙', pts:15},
+  {id:'helped',  name:'ساعدت',            icon:'🤝', pts:15},
+  {id:'study',   name:'ذاكرت',            icon:'📚', pts:20},
+  {id:'listen',  name:'سمعت والديّ',      icon:'👨‍👩‍👧', pts:20},
+  {id:'cook',    name:'ساعدت بالطبخ',     icon:'👩‍🍳', pts:20},
+  {id:'bed',     name:'رتبت غرفتي',       icon:'🛏️', pts:10}
+];
+const QUESTS = [
+  {id:'q1',text:'اشرب ماء كافياً في السحور 💧',pts:10},
+  {id:'q2',text:'ساعد أحد أفراد العائلة 🤝',pts:15},
+  {id:'q3',text:'اقرأ آية أو أكثر من القرآن 📖',pts:15},
+  {id:'q4',text:'صلِّ الفجر في وقته 🌅',pts:20},
+  {id:'q5',text:'ابتسم في وجه شخص واحد على الأقل 😊',pts:10},
+  {id:'q6',text:'قل الحمد لله عشر مرات 🤲',pts:10},
+  {id:'q7',text:'تجنب الشجار مع إخوتك 🕊️',pts:20}
+];
+const SHOP_ITEMS = [
+  {id:'grace',   name:'رمز نعمة',    icon:'🛡️', desc:'يحمي يوماً صعباً',   price:200,  type:'grace'},
+  {id:'x2',      name:'يوم ×2',      icon:'⚡',  desc:'نقاط مضاعفة ليوم',  price:350,  type:'boost'},
+  {id:'chest',   name:'صندوق مفاجأة',icon:'🎁', desc:'هدية عشوائية!',     price:150,  type:'chest'},
+  {id:'crown',   name:'تاج الفخر',   icon:'👑', desc:'للأبطال فقط',       price:500,  type:'title'},
+  {id:'wings',   name:'أجنحة السرعة',icon:'🦋', desc:'تسارع وقت الصيام',  price:300,  type:'cosmetic'},
+  {id:'magic',   name:'عصا السحر',   icon:'🪄', desc:'تحويل 50 نقطة مكافأة',price:400, type:'boost'}
+];
+const JOURNEY = [
+  {id:'start',   name:'البداية',   icon:'🏡', req:0},
+  {id:'village', name:'القرية',    icon:'🌳', req:100},
+  {id:'desert',  name:'الصحراء',  icon:'🏜️', req:300},
+  {id:'mountain',name:'الجبل',    icon:'⛰️', req:600},
+  {id:'sea',     name:'البحر',    icon:'🌊', req:1000},
+  {id:'stars',   name:'النجوم',   icon:'⭐', req:1500},
+  {id:'moon',    name:'القمر',    icon:'🌙', req:2000}
+];
+const ACHIEVEMENTS = [
+  {id:'first_fast', name:'أول صيام', icon:'🌟', desc:'أتممت أول يوم'},
+  {id:'streak3',    name:'3 أيام',   icon:'🔥', desc:'3 أيام متتالية'},
+  {id:'streak7',    name:'أسبوع',    icon:'💪', desc:'7 أيام متتالية'},
+  {id:'streak14',   name:'نصف شهر', icon:'🏆', desc:'14 يوماً متتالياً'},
+  {id:'pts500',     name:'500 نقطة', icon:'💎', desc:'500 نقطة مجموع'},
+  {id:'pts1000',    name:'ألف نقطة',icon:'👑', desc:'1000 نقطة مجموع'},
+  {id:'deeds_all',  name:'عمل خير', icon:'🌸', desc:'أكمل كل الأعمال في يوم'},
+  {id:'quests_all', name:'مهام كاملة',icon:'📜',desc:'أكمل كل مهام اليوم'},
+  {id:'quiz_perfect',name:'نجم المسابقة',icon:'🎯',desc:'10/10 في المسابقة'}
+];
+const TIPS = [
+  'استمر يا بطل! كل دقيقة صبر تكسبك نقاطاً 🌟',
+  'الصيام يقوّي الإرادة والجسم معاً 💪',
+  'تذكر: الصبر مفتاح الفرج 🗝️',
+  'أنت أقوى مما تتخيل! 🦁',
+  'اشرب الماء جيداً في السحور 💧',
+  'ساعد والديك اليوم وستكسب نقاطاً مضاعفة 🤝',
+  'كل يوم صيام هو بطولة جديدة 🏆',
+  'الدعاء قبل الإفطار يجلب البركة 🤲',
+  'إذا شعرت بالجوع فكّر في أجر الصيام 🌙',
+  'قرّب من ربك بقراءة آية اليوم 📖'
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let STATE = {
+  profiles: [],
+  currentId: null,
+  timetable: [],
+  ramadanDays: 30,
+  eidConfirmed: false,
+  eidTomorrow: null,
+  eidModalShown: false,
+  quizQuestions: [],
+  customQuestions: [],
+  theme: 'dark'
+};
+let timerInterval = null;
+let notifGranted = false;
+let installPrompt = null;
+
+function save() {
+  try { localStorage.setItem('lfa3', JSON.stringify(STATE)); } catch(e) {}
+}
+function load() {
+  try {
+    const d = localStorage.getItem('lfa3');
+    if (d) {
+      const p = JSON.parse(d);
+      if (p && typeof p === 'object') STATE = Object.assign(STATE, p);
+    }
+  } catch(e) {}
+}
+function profile() { return STATE.profiles.find(p => p.id === STATE.currentId) || null; }
+function updateP(obj) {
+  const i = STATE.profiles.findIndex(p => p.id === STATE.currentId);
+  if (i >= 0) Object.assign(STATE.profiles[i], obj);
+  save();
+}
+function todayISO() { return new Date().toISOString().split('T')[0]; }
+function todayData() { return STATE.timetable.find(d => d.dateISO === todayISO()) || STATE.timetable[0] || null; }
+function dayLog(p) {
+  const d = todayISO();
+  if (!p.logs) p.logs = {};
+  if (!p.logs[d]) p.logs[d] = {
+    targetReached:false, maghribReached:false, deeds:[], quests:[],
+    graceUsed:false, pts:0, quizDone:false, quizScore:0
+  };
+  return p.logs[d];
+}
+
+// ============================================================
+// THEME
+// ============================================================
+const THEMES = [
+  {id:'dark',  icon:'🌙', label:'الليل',  cls:'t-dark'},
+  {id:'light', icon:'☀️', label:'النهار', cls:'t-light'},
+  {id:'girls', icon:'🌸', label:'البنات', cls:'t-girls'},
+  {id:'boys',  icon:'🚀', label:'الأولاد',cls:'t-boys'}
+];
+function applyTheme(t) {
+  if (!['dark','light','girls','boys'].includes(t)) t = 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  STATE.theme = t;
+  save();
+  renderThemeGrids();
+}
+function renderThemeGrids() {
+  const t = STATE.theme || 'dark';
+  ['theme-grid','theme-grid-modal'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = THEMES.map(th =>
+      `<button class="theme-btn ${th.cls} ${t===th.id?'active':''}" data-t="${th.id}">
+        <span class="t-icon">${th.icon}</span><span>${th.label}</span>
+      </button>`
+    ).join('');
+    el.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.t)));
+  });
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const sc = document.getElementById('screen-' + id);
+  if (sc) sc.classList.add('active');
+  const navIds = ['home','progress','shop','profiles'];
+  const nav = document.getElementById('bottom-nav');
+  if (navIds.includes(id)) {
+    nav.classList.add('visible');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.screen === id));
+  } else {
+    nav.classList.remove('visible');
+  }
+  if (id === 'home') renderHome();
+  if (id === 'progress') renderProgress();
+  if (id === 'shop') renderShop();
+  if (id === 'profiles') renderProfiles();
+  if (id === 'certificate') renderCertificate();
+  if (id === 'parent') renderParent();
+}
+
+// ============================================================
+// TIMETABLE & QUIZ LOAD
+// ============================================================
+const FALLBACK_TT = [
+  {dateISO:'2026-02-18',ramadanDay:1,weekdayAr:'الأربعاء',fajr:'04:49',dhuhr:'11:49',asr:'15:05',maghrib:'17:32',isha:'19:02'},
+  {dateISO:'2026-02-19',ramadanDay:2,weekdayAr:'الخميس',fajr:'04:48',dhuhr:'11:49',asr:'15:05',maghrib:'17:33',isha:'19:03'},
+  {dateISO:'2026-02-20',ramadanDay:3,weekdayAr:'الجمعة',fajr:'04:47',dhuhr:'11:49',asr:'15:05',maghrib:'17:34',isha:'19:04'},
+  {dateISO:'2026-02-21',ramadanDay:4,weekdayAr:'السبت',fajr:'04:47',dhuhr:'11:49',asr:'15:06',maghrib:'17:34',isha:'19:04'},
+  {dateISO:'2026-02-22',ramadanDay:5,weekdayAr:'الأحد',fajr:'04:46',dhuhr:'11:48',asr:'15:06',maghrib:'17:35',isha:'19:05'}
+];
+async function loadTT() {
+  try {
+    const r = await fetch('./data.json');
+    const d = await r.json();
+    if (Array.isArray(d) && d.length) { STATE.timetable = d; save(); }
+    else STATE.timetable = FALLBACK_TT;
+  } catch { STATE.timetable = FALLBACK_TT; }
+}
+async function loadQuiz() {
+  if (STATE.quizQuestions && STATE.quizQuestions.length > 10) return;
+  try {
+    const r = await fetch('./questions.json');
+    const d = await r.json();
+    if (Array.isArray(d) && d.length) { STATE.quizQuestions = d; save(); }
+  } catch {}
+}
+
+// ============================================================
+// TIME UTILS
+// ============================================================
+function parseT(str, date) {
+  const [h,m] = str.split(':').map(Number);
+  const b = new Date(date + 'T00:00:00');
+  b.setHours(h,m,0,0);
+  return b;
+}
+function countdown(ms) {
+  if (ms <= 0) return '00:00:00';
+  const s = Math.floor(ms/1000);
+  const h = String(Math.floor(s/3600)).padStart(2,'0');
+  const mn = String(Math.floor((s%3600)/60)).padStart(2,'0');
+  const sc = String(s%60).padStart(2,'0');
+  return `${h}:${mn}:${sc}`;
+}
+function getLevel(pts) { return LEVELS.slice().reverse().find(l => pts >= l.t) || LEVELS[0]; }
+function getNextLevel(pts) { return LEVELS.find(l => pts < l.t) || null; }
+
+// ============================================================
+// PLAN GENERATION
+// ============================================================
+function genPlan(age, diff) {
+  const total = STATE.ramadanDays || 30;
+  let b;
+  if (diff === 'easy')   b = {d:15, a:10, m:5};
+  else if (diff === 'normal') b = {d:0,  a:15, m:15};
+  else                    b = {d:0,  a:0,  m:30};
+  if (age <= 7 && diff !== 'easy')   b = {d:15, a:10, m:5};
+  else if (age <= 9 && diff === 'hero') b = {d:0, a:15, m:15};
+  const sum = b.d + b.a + b.m;
+  if (sum < total) b.m += (total - sum);
+  if (sum > total) {
+    const sc = total / sum;
+    b.d = Math.round(b.d * sc);
+    b.a = Math.round(b.a * sc);
+    b.m = total - b.d - b.a;
+  }
+  return {dhuhrDays: Math.max(0,b.d), asrDays: Math.max(0,b.a), maghribDays: Math.max(0,b.m)};
+}
+function getTodayTarget(p, td) {
+  if (!p || !td) return {name:'المغرب', time:null, type:'maghrib'};
+  const rd = td.ramadanDay;
+  const plan = p.plan || {dhuhrDays:0, asrDays:0, maghribDays:30};
+  let type;
+  if (rd <= plan.dhuhrDays) type = 'dhuhr';
+  else if (rd <= plan.dhuhrDays + plan.asrDays) type = 'asr';
+  else type = 'maghrib';
+  return {type, name:{dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب'}[type], time:td[type]};
+}
+
+// ============================================================
+// SETUP
+// ============================================================
+let setupStep = 0;
+let setupData = {name:'',age:8,avatar:'🐉',hero:'explorer',color:'#f0b429',diff:'easy',plan:null};
+let avatarGroupIdx = 0;
+
+function initSetup() {
+  setupStep = 0;
+  setupData = {name:'',age:8,avatar:'🐉',hero:'explorer',color:'#f0b429',diff:'easy',plan:null};
+  // Build avatar tabs
+  const tabs = document.getElementById('avatar-tabs');
+  tabs.innerHTML = AVATAR_GROUPS.map((g,i) =>
+    `<button class="avatar-tab ${i===0?'active':''}" data-gi="${i}">${g.label}</button>`
+  ).join('');
+  tabs.querySelectorAll('.avatar-tab').forEach(t =>
+    t.addEventListener('click', () => {
+      avatarGroupIdx = parseInt(t.dataset.gi);
+      tabs.querySelectorAll('.avatar-tab').forEach(x => x.classList.toggle('active', x===t));
+      renderAvatarGrid();
+    })
+  );
+  renderAvatarGrid();
+  // Colors
+  const cg = document.getElementById('color-grid');
+  cg.innerHTML = COLORS.map(c =>
+    `<div class="color-swatch ${setupData.color===c?'selected':''}" data-c="${c}" style="background:${c}"></div>`
+  ).join('');
+  cg.querySelectorAll('.color-swatch').forEach(s =>
+    s.addEventListener('click', () => {
+      setupData.color = s.dataset.c;
+      cg.querySelectorAll('.color-swatch').forEach(x => x.classList.toggle('selected', x===s));
+    })
+  );
+  // Heroes
+  const hg = document.getElementById('hero-grid');
+  hg.innerHTML = HEROES.map(h =>
+    `<div class="hero-btn ${setupData.hero===h.id?'selected':''}" data-hid="${h.id}">
+      <div class="hero-icon">${h.icon}</div>
+      <div class="hero-name">${h.name}</div>
+      <div class="hero-desc">${h.desc}</div>
+    </div>`
+  ).join('');
+  hg.querySelectorAll('.hero-btn').forEach(b =>
+    b.addEventListener('click', () => {
+      setupData.hero = b.dataset.hid;
+      hg.querySelectorAll('.hero-btn').forEach(x => x.classList.toggle('selected', x===b));
+    })
+  );
+  // Difficulty
+  document.querySelectorAll('.diff-btn').forEach(b =>
+    b.addEventListener('click', () => {
+      setupData.diff = b.dataset.diff;
+      document.querySelectorAll('.diff-btn').forEach(x => x.classList.toggle('selected', x===b));
+    })
+  );
+  // Sliders
+  ['dhuhr','asr','maghrib'].forEach(id => {
+    const sl = document.getElementById('sl-' + id);
+    if (sl) sl.addEventListener('input', () => onSliderChange(id));
+  });
+  // Show step 0
+  showSetupStep(0);
+}
+
+function renderAvatarGrid() {
+  const g = AVATAR_GROUPS[avatarGroupIdx];
+  const el = document.getElementById('avatar-grid');
+  el.innerHTML = g.avatars.map(a =>
+    `<button class="avatar-btn ${setupData.avatar===a?'selected':''}" data-a="${a}">${a}</button>`
+  ).join('');
+  el.querySelectorAll('.avatar-btn').forEach(b =>
+    b.addEventListener('click', () => {
+      setupData.avatar = b.dataset.a;
+      el.querySelectorAll('.avatar-btn').forEach(x => x.classList.toggle('selected', x===b));
+    })
+  );
+}
+
+function showSetupStep(n) {
+  document.querySelectorAll('.setup-step').forEach(s => s.classList.remove('active'));
+  const el = document.querySelector(`.setup-step[data-step="${n}"]`);
+  if (el) el.classList.add('active');
+  setupStep = n;
+}
+
+function onSliderChange(changed) {
+  const total = STATE.ramadanDays || 30;
+  const ids = ['dhuhr','asr','maghrib'];
+  const vals = {};
+  ids.forEach(id => { vals[id] = parseInt(document.getElementById('sl-'+id)?.value || 0); });
+  const sum = vals.dhuhr + vals.asr + vals.maghrib;
+  if (sum > total) {
+    const others = ids.filter(id => id !== changed);
+    let excess = sum - total;
+    for (const id of others) {
+      const r = Math.min(vals[id], excess);
+      vals[id] -= r; excess -= r;
+      const el = document.getElementById('sl-'+id);
+      if (el) el.value = vals[id];
+      if (excess <= 0) break;
+    }
+  }
+  ids.forEach(id => {
+    const lbl = document.getElementById('lbl-'+id);
+    if (lbl) lbl.textContent = vals[id] + ' يوم';
+  });
+  const s2 = vals.dhuhr + vals.asr + vals.maghrib;
+  const info = document.getElementById('total-info');
+  if (info) info.textContent = `✅ المجموع: ${s2} من أصل ${total} يوماً`;
+}
+
+function createProfile() {
+  const plan = {
+    dhuhrDays:  parseInt(document.getElementById('sl-dhuhr')?.value || 15),
+    asrDays:    parseInt(document.getElementById('sl-asr')?.value || 10),
+    maghribDays:parseInt(document.getElementById('sl-maghrib')?.value || 5)
+  };
+  const p = {
+    id: Date.now().toString(),
+    name: setupData.name,
+    age: setupData.age,
+    avatar: setupData.avatar,
+    hero: setupData.hero,
+    color: setupData.color,
+    diff: setupData.diff,
+    plan,
+    points: 0,
+    streak: 0,
+    maxStreak: 0,
+    graceTokens: 3,
+    achievements: [],
+    seenQuestions: [],
+    logs: {},
+    inventory: []
+  };
+  STATE.profiles.push(p);
+  STATE.currentId = p.id;
+  save();
+  showScreen('home');
+  startTimers();
+  toast('🎉 أهلاً ' + p.name + '! رمضان مبارك!');
+}
+
+// ============================================================
+// HOME RENDER
+// ============================================================
+function renderHome() {
+  const p = profile();
+  const td = todayData();
+  if (!p || !td) return;
+  const log = dayLog(p);
+  const target = getTodayTarget(p, td);
+
+  document.getElementById('h-avatar').textContent = p.avatar;
+  document.getElementById('h-name').textContent = p.name;
+  document.getElementById('h-day').textContent = 'يوم ' + td.ramadanDay;
+  document.getElementById('h-greeting').textContent = td.weekdayAr + ' — ' + td.ramadanDay + ' رمضان';
+
+  // Surprise day (days 7, 14, 21)
+  const isSurprise = td.ramadanDay % 7 === 0;
+  document.getElementById('surprise-banner').classList.toggle('hidden', !isSurprise);
+
+  // Today status
+  renderTodayStatus(p, log, target, td);
+  // Deeds
+  renderDeeds(log);
+  // Quests
+  renderQuests(log);
+}
+
+function renderTodayStatus(p, log, target, td) {
+  const el = document.getElementById('today-status');
+  const now = new Date();
+  let html = '';
+  if (log.maghribReached) {
+    html = `<div class="status-success">🎉 أتممت صيام اليوم حتى المغرب! <span style="color:var(--green)">+${log.pts} نقطة</span></div>`;
+  } else if (log.targetReached) {
+    html = `<div style="border:1.5px solid var(--gold)">✅ وصلت لهدف ${target.name}!
+      <button class="btn btn-teal btn-sm claim-btn" id="btn-claim-maghrib2">🌟 واصل حتى المغرب (+بونص)</button></div>`;
+    document.getElementById('btn-claim-maghrib2')?.addEventListener('click', claimMaghrib);
+  } else if (target.time) {
+    const targetTime = parseT(target.time, td.dateISO);
+    const diff = targetTime - now;
+    if (diff <= 0) {
+      html = `<div class="status-pending">🎯 حان وقت ${target.name}!
+        <button class="btn btn-gold btn-sm claim-btn" id="btn-claim-target">✅ وصلت!</button></div>`;
+      document.getElementById('btn-claim-target')?.addEventListener('click', claimTarget);
+    } else {
+      html = `<div class="status-pending" style="font-size:0.85rem">🎯 هدف اليوم: الصيام حتى <strong>${target.name}</strong></div>`;
+    }
+  }
+  if (!log.targetReached && !log.maghribReached) {
+    html += `<button class="btn btn-ghost btn-sm" style="margin-top:6px;width:100%" id="btn-ate">💔 أكلت أو شربت</button>`;
+    document.getElementById('btn-ate')?.addEventListener('click', () => showModal('modal-ate'));
+  }
+  el.innerHTML = html;
+}
+
+function renderDeeds(log) {
+  const el = document.getElementById('deeds-grid');
+  el.innerHTML = DEEDS.map(d => {
+    const done = (log.deeds || []).includes(d.id);
+    return `<button class="deed-btn ${done?'done':''}" data-did="${d.id}">
+      <div class="deed-icon">${d.icon}</div>
+      <div class="deed-name">${d.name}</div>
+      <div class="deed-pts">+${d.pts}</div>
+    </button>`;
+  }).join('');
+  el.querySelectorAll('.deed-btn').forEach(b =>
+    b.addEventListener('click', () => logDeed(b.dataset.did))
+  );
+}
+
+function renderQuests(log) {
+  const el = document.getElementById('quest-list');
+  el.innerHTML = QUESTS.map(q => {
+    const done = (log.quests || []).includes(q.id);
+    return `<div class="quest-item" data-qid="${q.id}">
+      <div class="quest-check ${done?'done':''}">${done?'✓':''}</div>
+      <span class="quest-text">${q.text}</span>
+      <span class="quest-pts">+${q.pts}</span>
+    </div>`;
+  }).join('');
+  el.querySelectorAll('.quest-item').forEach(item =>
+    item.addEventListener('click', () => toggleQuest(item.dataset.qid))
+  );
+  const done = (log.quests || []).length;
+  document.getElementById('quests-badge').textContent = done + '/' + QUESTS.length;
+}
+
+// ============================================================
+// TIMERS
+// ============================================================
+function startTimers() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    updateTimers();
+    if (new Date().getSeconds() === 0) checkEidNotif();
+  }, 1000);
+  updateTimers();
+}
+
+function updateTimers() {
+  const p = profile();
+  const td = todayData();
+  if (!p || !td) return;
+  const log = dayLog(p);
+  const target = getTodayTarget(p, td);
+  const now = new Date();
+
+  // Main timer
+  if (target.time) {
+    const targetT = parseT(target.time, td.dateISO);
+    const diff = targetT - now;
+    document.getElementById('timer-name').textContent = 'الهدف: ' + target.name;
+    document.getElementById('timer-main').textContent = countdown(diff);
+    // Strong text
+    const mins = diff / 60000;
+    let sub = '💪 صامرت بشجاعة!';
+    if (mins <= 5 && mins > 0) sub = '🔥 بقي دقائق! أنت تقدر!';
+    else if (mins <= 30) sub = '⭐ قريب جداً من الهدف!';
+    else if (diff <= 0) sub = '🎉 وصلت للهدف!';
+    document.getElementById('timer-sub').textContent = sub;
+    // Progress bar (fajr to maghrib)
+    const fajrT = parseT(td.fajr, td.dateISO);
+    const maghribT = parseT(td.maghrib, td.dateISO);
+    const total = maghribT - fajrT;
+    const elapsed = now - fajrT;
+    const pct = Math.min(100, Math.max(0, elapsed / total * 100));
+    document.getElementById('prog-fill').style.width = pct + '%';
+    // Target marker position
+    const targetPct = (targetT - fajrT) / total * 100;
+    const markerRight = 100 - Math.min(100, Math.max(0, targetPct));
+    document.getElementById('prog-marker').style.right = markerRight + '%';
+    // Bonus timer
+    if (log.targetReached && !log.maghribReached) {
+      const bonusDiff = maghribT - now;
+      document.getElementById('bonus-card').classList.remove('hidden');
+      document.getElementById('bonus-timer').textContent = countdown(bonusDiff);
+    } else {
+      document.getElementById('bonus-card').classList.add('hidden');
+    }
+  }
+}
+
+// ============================================================
+// GAME ACTIONS
+// ============================================================
+function claimTarget() {
+  const p = profile();
+  const td = todayData();
+  if (!p || !td) return;
+  const log = dayLog(p);
+  if (log.targetReached) return;
+  log.targetReached = true;
+  const target = getTodayTarget(p, td);
+  let pts = target.type === 'maghrib' ? 150 : 100;
+  if (td.ramadanDay % 7 === 0) pts *= 2; // surprise day
+  log.pts = (log.pts || 0) + pts;
+  addPoints(pts, 'وصلت لهدف ' + target.name);
+  checkAchievements(p);
+  save();
+  renderHome();
+  toast('✅ رائع! وصلت لهدفك! +' + pts + ' نقطة 🎉');
+  if (target.type === 'maghrib') { log.maghribReached = true; confetti(); }
+}
+
+function claimMaghrib() {
+  const p = profile();
+  const td = todayData();
+  if (!p || !td) return;
+  const log = dayLog(p);
+  if (log.maghribReached) return;
+  log.maghribReached = true;
+  const now = new Date();
+  const target = getTodayTarget(p, td);
+  const targetT = parseT(target.time, td.dateISO);
+  const maghribT = parseT(td.maghrib, td.dateISO);
+  const bonusMins = Math.round((now - targetT) / 60000);
+  let bonus = Math.min(bonusMins, 50);
+  if (td.ramadanDay % 7 === 0) bonus *= 2;
+  log.pts = (log.pts || 0) + bonus;
+  addPoints(bonus, 'بونص المغرب');
+  // Streak
+  const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+  const yISO = yesterday.toISOString().split('T')[0];
+  const hadYesterday = p.logs && p.logs[yISO] && (p.logs[yISO].targetReached || p.logs[yISO].maghribReached);
+  p.streak = hadYesterday ? (p.streak || 0) + 1 : 1;
+  p.maxStreak = Math.max(p.maxStreak || 0, p.streak);
+  checkAchievements(p);
+  save();
+  renderHome();
+  confetti();
+  toast('🌙 مبارك! أتممت الصيام! +' + bonus + ' بونص!');
+}
+
+function logDeed(id) {
+  const p = profile();
+  if (!p) return;
+  const log = dayLog(p);
+  if (!log.deeds) log.deeds = [];
+  const deed = DEEDS.find(d => d.id === id);
+  if (!deed) return;
+  if (log.deeds.includes(id)) { toast('✅ سبق وسجّلت هذا العمل!'); return; }
+  log.deeds.push(id);
+  log.pts = (log.pts || 0) + deed.pts;
+  addPoints(deed.pts, deed.name);
+  save();
+  renderDeeds(log);
+  if (log.deeds.length === DEEDS.length) checkAchievements(p);
+}
+
+function toggleQuest(id) {
+  const p = profile();
+  if (!p) return;
+  const log = dayLog(p);
+  if (!log.quests) log.quests = [];
+  const q = QUESTS.find(q => q.id === id);
+  if (!q) return;
+  if (log.quests.includes(id)) {
+    log.quests = log.quests.filter(x => x !== id);
+    p.points = Math.max(0, (p.points || 0) - q.pts);
+  } else {
+    log.quests.push(id);
+    log.pts = (log.pts || 0) + q.pts;
+    addPoints(q.pts, q.text.substring(0, 20));
+    if (log.quests.length === QUESTS.length) { toast('🏆 أكملت كل مهام اليوم!'); checkAchievements(p); }
+  }
+  save();
+  renderQuests(log);
+}
+
+function confirmAte(reason) {
+  const p = profile();
+  if (!p) return;
+  const log = dayLog(p);
+  if (log.graceUsed && p.graceTokens <= 0) { toast('😢 لا رموز نعمة متبقية'); }
+  else if (p.graceTokens > 0) {
+    p.graceTokens--;
+    log.graceUsed = true;
+    log.ateReason = reason;
+    save();
+    toast('🛡️ استخدمت رمز نعمة! يومك محمي ✨');
+  } else {
+    log.ateReason = reason;
+    save();
+    toast('💔 نسجّل ذلك — غداً تبدأ من جديد 💪');
+  }
+  closeModal('modal-ate');
+  renderHome();
+}
+
+// ============================================================
+// POINTS & ACHIEVEMENTS
+// ============================================================
+function addPoints(amount, reason) {
+  const p = profile();
+  if (!p) return;
+  p.points = (p.points || 0) + amount;
+  save();
+  ptsPopup(amount);
+}
+
+function ptsPopup(pts) {
+  const el = document.createElement('div');
+  el.className = 'pts-popup';
+  el.textContent = '+' + pts + ' ✨';
+  const x = Math.random() * (window.innerWidth * 0.4) + window.innerWidth * 0.3;
+  const y = window.innerHeight * 0.4;
+  el.style.cssText = `left:${x}px;top:${y}px`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1300);
+}
+
+function checkAchievements(p) {
+  const log = dayLog(p);
+  const allLogs = Object.values(p.logs || {});
+  const successDays = allLogs.filter(l => l.targetReached || l.maghribReached).length;
+  const checks = [
+    ['first_fast', successDays >= 1],
+    ['streak3',    (p.streak || 0) >= 3],
+    ['streak7',    (p.streak || 0) >= 7],
+    ['streak14',   (p.streak || 0) >= 14],
+    ['pts500',     (p.points || 0) >= 500],
+    ['pts1000',    (p.points || 0) >= 1000],
+    ['deeds_all',  (log.deeds || []).length >= DEEDS.length],
+    ['quests_all', (log.quests || []).length >= QUESTS.length]
+  ];
+  let newUnlock = false;
+  checks.forEach(([id, cond]) => {
+    if (cond && !(p.achievements || []).includes(id)) {
+      if (!p.achievements) p.achievements = [];
+      p.achievements.push(id);
+      const ach = ACHIEVEMENTS.find(a => a.id === id);
+      if (ach) toast('🏅 إنجاز جديد: ' + ach.name + ' ' + ach.icon);
+      newUnlock = true;
+    }
+  });
+  if (newUnlock) save();
+}
+
+// ============================================================
+// PROGRESS SCREEN
+// ============================================================
+function renderProgress() {
+  const p = profile();
+  if (!p) return;
+  const pts = p.points || 0;
+  const lv = getLevel(pts);
+  const next = getNextLevel(pts);
+  const xpPct = next ? Math.round((pts - lv.t) / (next.t - lv.t) * 100) : 100;
+  document.getElementById('prog-level').textContent = lv.name;
+  document.getElementById('prog-xp').style.width = xpPct + '%';
+  document.getElementById('prog-xp-lbl').textContent = pts + ' / ' + (next ? next.t : pts) + ' XP';
+  const allLogs = Object.values(p.logs || {});
+  const successDays = allLogs.filter(l => l.targetReached || l.maghribReached).length;
+  document.getElementById('st-pts').textContent = pts;
+  document.getElementById('st-streak').textContent = (p.streak || 0) + '🔥';
+  document.getElementById('st-days').textContent = successDays;
+  document.getElementById('st-grace').textContent = p.graceTokens || 0;
+  // Journey
+  const jl = document.getElementById('journey-list');
+  jl.innerHTML = JOURNEY.map(j => {
+    const done = pts >= j.req;
+    const cur = pts >= j.req && (!JOURNEY[JOURNEY.indexOf(j)+1] || pts < JOURNEY[JOURNEY.indexOf(j)+1].req);
+    return `<div class="journey-item ${done?'done':''} ${cur?'current':''}">
+      <div class="journey-icon">${j.icon}</div>
+      <div class="journey-name">${j.name}</div>
+      <div class="journey-pts">${j.req} نقطة</div>
+      ${done ? '<span style="color:var(--green)">✓</span>' : ''}
+    </div>`;
+  }).join('');
+  // Achievements
+  const ag = document.getElementById('achieve-grid');
+  ag.innerHTML = ACHIEVEMENTS.map(a => {
+    const unlocked = (p.achievements || []).includes(a.id);
+    return `<div class="achieve-card ${unlocked?'unlocked':''}">
+      <div class="achieve-icon" style="${unlocked?'':'filter:grayscale(1);opacity:0.4'}">${a.icon}</div>
+      <div class="achieve-name">${a.name}</div>
+      <div class="achieve-desc">${a.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// SHOP
+// ============================================================
+function renderShop() {
+  const p = profile();
+  if (!p) return;
+  document.getElementById('shop-pts').textContent = p.points || 0;
+  const sg = document.getElementById('shop-grid');
+  sg.innerHTML = SHOP_ITEMS.map(item => {
+    const owned = (p.inventory || []).includes(item.id);
+    const canAfford = (p.points || 0) >= item.price;
+    return `<div class="shop-item ${owned?'owned':''}">
+      <div class="shop-icon">${item.icon}</div>
+      <div class="shop-name">${item.name}</div>
+      <div class="shop-desc">${item.desc}</div>
+      <div class="shop-price">${item.price} نقطة</div>
+      <button class="btn ${owned?'btn-ghost':'btn-gold'} btn-sm" style="margin-top:8px;width:100%" data-iid="${item.id}" ${owned||!canAfford?'disabled':''}>
+        ${owned ? '✓ مملوك' : !canAfford ? 'نقاطك أقل' : 'اشترِ'}
+      </button>
+    </div>`;
+  }).join('');
+  sg.querySelectorAll('[data-iid]').forEach(b =>
+    b.addEventListener('click', () => buyItem(b.dataset.iid))
+  );
+}
+
+function buyItem(id) {
+  const p = profile();
+  if (!p) return;
+  const item = SHOP_ITEMS.find(i => i.id === id);
+  if (!item) return;
+  if ((p.points || 0) < item.price) { toast('💰 نقاطك غير كافية!'); return; }
+  if ((p.inventory || []).includes(id)) { toast('✅ هذا العنصر مملوك!'); return; }
+  p.points = (p.points || 0) - item.price;
+  if (!p.inventory) p.inventory = [];
+  p.inventory.push(id);
+  if (item.type === 'grace') p.graceTokens = (p.graceTokens || 0) + 1;
+  if (item.type === 'chest') {
+    document.getElementById('chest-content').textContent = '+50 نقطة مكافأة! 🎉';
+    p.points += 50;
+    showModal('modal-chest');
+  }
+  save();
+  renderShop();
+  toast('🎉 اشتريت ' + item.name + '!');
+}
+
+// ============================================================
+// PROFILES
+// ============================================================
+function renderProfiles() {
+  const el = document.getElementById('profiles-list');
+  const sorted = [...STATE.profiles].sort((a,b) => (b.points||0) - (a.points||0));
+  el.innerHTML = sorted.map((p, i) => {
+    const medals = ['🥇','🥈','🥉'];
+    const isCur = p.id === STATE.currentId;
+    return `<div class="profile-card ${isCur?'active-profile':''}" data-pid="${p.id}">
+      <div class="leaderboard-pos">${medals[i] || (i+1) + '.'}</div>
+      <div class="profile-avatar">${p.avatar}</div>
+      <div class="profile-info">
+        <div class="profile-name">${p.name} ${isCur?'👈':''}</div>
+        <div class="profile-pts">${p.points || 0} نقطة • ${getLevel(p.points||0).name}</div>
+      </div>
+    </div>`;
+  }).join('');
+  el.querySelectorAll('.profile-card').forEach(c =>
+    c.addEventListener('click', () => switchProfile(c.dataset.pid))
+  );
+}
+
+function switchProfile(id) {
+  if (STATE.currentId === id) return;
+  STATE.currentId = id;
+  save();
+  if (timerInterval) clearInterval(timerInterval);
+  startTimers();
+  showScreen('home');
+  const p = STATE.profiles.find(pr => pr.id === id);
+  if (p) toast('👋 مرحباً ' + p.name + '!');
+}
+
+// ============================================================
+// CERTIFICATE
+// ============================================================
+function renderCertificate() {
+  const p = profile();
+  if (!p) return;
+  const allLogs = Object.values(p.logs || {});
+  const days = allLogs.filter(l => l.targetReached || l.maghribReached).length;
+  document.getElementById('cert-avatar').textContent = p.avatar;
+  document.getElementById('cert-name').textContent = p.name;
+  document.getElementById('cert-level').textContent = getLevel(p.points||0).name;
+  document.getElementById('cert-days').textContent = days + ' يوم';
+  document.getElementById('cert-pts').textContent = p.points || 0;
+  document.getElementById('cert-streak').textContent = p.maxStreak || p.streak || 0;
+  document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-SA', {year:'numeric',month:'long',day:'numeric'});
+  const sorted = [...STATE.profiles].sort((a,b) => (b.points||0) - (a.points||0));
+  document.getElementById('cert-rankings').innerHTML = sorted.map((pr, i) =>
+    `<div class="cert-profile-row">
+      <span>${['🥇','🥈','🥉'][i]||i+1+'.'} ${pr.avatar} ${pr.name}</span>
+      <span>${pr.points||0} نقطة</span>
+    </div>`
+  ).join('');
+}
+
+// ============================================================
+// PARENT
+// ============================================================
+let mathA=0, mathB=0;
+function renderParent() {
+  mathA = Math.floor(Math.random()*9)+2;
+  mathB = Math.floor(Math.random()*9)+2;
+  document.getElementById('math-q').textContent = mathA + ' × ' + mathB + ' = ؟';
+  document.getElementById('parent-lock').classList.remove('hidden');
+  document.getElementById('parent-content').classList.add('hidden');
+  document.getElementById('math-answer').value = '';
+  renderThemeGrids();
+}
+function checkPin() {
+  const ans = parseInt(document.getElementById('math-answer').value);
+  if (ans === mathA * mathB) {
+    document.getElementById('parent-lock').classList.add('hidden');
+    document.getElementById('parent-content').classList.remove('hidden');
+    renderCustomQuestions();
+  } else {
+    toast('❌ إجابة خاطئة! حاول مرة أخرى');
+    document.getElementById('math-answer').value = '';
+    renderParent();
+  }
+}
+function saveTimetable() {
+  const raw = document.getElementById('timetable-json').value.trim();
+  try {
+    const data = JSON.parse(raw);
+    if (Array.isArray(data) && data.length) { STATE.timetable = data; save(); toast('✅ تم حفظ الجدول!'); }
+    else toast('⚠️ بيانات غير صحيحة');
+  } catch { toast('⚠️ خطأ في صيغة JSON'); }
+}
+function resetMonth() {
+  if (STATE.profiles.length === 0) return;
+  STATE.profiles.forEach(p => { p.points=0; p.streak=0; p.maxStreak=0; p.logs={}; p.achievements=[]; p.graceTokens=3; p.seenQuestions=[]; });
+  STATE.eidConfirmed=false; STATE.eidTomorrow=null; STATE.eidModalShown=false; STATE.ramadanDays=30;
+  save();
+  showScreen('home');
+  toast('✅ تم إعادة تعيين الشهر');
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+let quizState = {active:false, questions:[], current:0, score:0, answers:[]};
+async function startQuiz() {
+  const p = profile();
+  if (!p) return;
+  await loadQuiz();
+  const log = dayLog(p);
+  if (log.quizDone) { toast('✅ أديت مسابقة اليوم! عد غداً'); return; }
+  const seen = new Set(p.seenQuestions || []);
+  const custom = STATE.customQuestions || [];
+  let pool = [...(STATE.quizQuestions||[]), ...custom].filter(q => !seen.has(q.id));
+  if (pool.length < 5) { p.seenQuestions = []; save(); pool = [...(STATE.quizQuestions||[]), ...custom]; toast('🎉 أتممت كل الأسئلة! نبدأ من جديد'); }
+  const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+  quizState = {active:true, questions:shuffled, current:0, score:0, answers:[]};
+  showScreen('quiz');
+  renderQuizQ();
+}
+function renderQuizQ() {
+  const q = quizState.questions[quizState.current];
+  if (!q) { finishQuiz(); return; }
+  const n = quizState.current + 1;
+  const total = quizState.questions.length;
+  const pct = Math.round((quizState.current / total) * 100);
+  const html = `
+    <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-meta">
+      <span style="color:var(--muted);font-weight:700">${n} / ${total}</span>
+      <span style="background:var(--surf);padding:3px 10px;border-radius:20px;font-size:0.75rem;color:var(--teal)">${q.c||''}</span>
+      <span style="color:var(--gold);font-weight:800">⭐ ${quizState.score}</span>
+    </div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-opts" id="quiz-opts">
+      ${q.o.map((opt,i) => `<button class="quiz-opt" data-qi="${i}">${opt}</button>`).join('')}
+    </div>
+    <div id="quiz-fb" class="quiz-feedback hidden"></div>`;
+  document.getElementById('quiz-container').innerHTML = html;
+  document.querySelectorAll('.quiz-opt').forEach(b =>
+    b.addEventListener('click', () => answerQuiz(parseInt(b.dataset.qi)))
+  );
+}
+function answerQuiz(sel) {
+  if (!quizState.active) return;
+  const q = quizState.questions[quizState.current];
+  document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+  const correct = sel === q.a;
+  const pts = correct ? (q.p || 10) : 0;
+  quizState.score += pts;
+  quizState.answers.push({qid:q.id, correct, sel});
+  document.querySelectorAll('.quiz-opt').forEach((b,i) => {
+    if (i === q.a) b.classList.add('correct');
+    else if (i === sel && !correct) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('quiz-fb');
+  fb.className = 'quiz-feedback ' + (correct ? 'correct' : 'wrong');
+  fb.textContent = correct ? `✅ ممتاز! +${pts} نقطة` : `❌ الجواب: ${q.o[q.a]}`;
+  fb.classList.remove('hidden');
+  setTimeout(() => { quizState.current++; quizState.current >= quizState.questions.length ? finishQuiz() : renderQuizQ(); }, 1800);
+}
+function finishQuiz() {
+  quizState.active = false;
+  const p = profile();
+  if (!p) return;
+  const total = quizState.questions.length;
+  const correct = quizState.answers.filter(a => a.correct).length;
+  const pts = quizState.score;
+  const log = dayLog(p);
+  log.quizDone = true; log.quizScore = pts;
+  p.seenQuestions = [...(p.seenQuestions||[]), ...quizState.questions.map(q=>q.id)];
+  p.points = (p.points||0) + pts;
+  if (correct === total) { if (!p.achievements) p.achievements=[]; if (!p.achievements.includes('quiz_perfect')) p.achievements.push('quiz_perfect'); }
+  save();
+  const stars = correct >= 9 ? '⭐⭐⭐' : correct >= 6 ? '⭐⭐' : '⭐';
+  const msgs = {10:'🏆 مثالي! أجبت على كل الأسئلة!', 8:'⭐ رائع! أنت عارف كبير!', 6:'😊 جيد! واصل التعلم!', 0:'💪 استمر في التعلم!'};
+  const msg = correct >= 10 ? msgs[10] : correct >= 8 ? msgs[8] : correct >= 6 ? msgs[6] : msgs[0];
+  document.getElementById('quiz-container').innerHTML = `
+    <div class="quiz-result">
+      <div class="quiz-stars">${stars}</div>
+      <div class="quiz-result-title">انتهت المسابقة!</div>
+      <div class="quiz-score-box">
+        <span>✅ إجابات صحيحة: ${correct} / ${total}</span>
+        <span>🎯 نقاطك: +${pts}</span>
+      </div>
+      <div class="text-muted text-sm" style="margin-bottom:16px">${msg}</div>
+      <button class="btn btn-gold btn-block" id="btn-quiz-home">🏠 عودة للمنزل</button>
+    </div>`;
+  document.getElementById('btn-quiz-home').addEventListener('click', () => showScreen('home'));
+  if (pts > 0) confetti();
+  toast(`🎉 أضفنا ${pts} نقطة لرصيدك!`);
+}
+
+// ============================================================
+// CUSTOM QUESTIONS
+// ============================================================
+function renderCustomQuestions() {
+  const list = document.getElementById('cq-list');
+  if (!list) return;
+  const cq = STATE.customQuestions || [];
+  list.innerHTML = cq.length ? cq.map(q =>
+    `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bdr);font-size:0.85rem;gap:8px">
+      <span>${q.q.substring(0,50)}...</span>
+      <button class="btn btn-rose btn-sm" data-cid="${q.id}">🗑️</button>
+    </div>`
+  ).join('') : '<p class="text-muted text-sm text-center mt-8">لا توجد أسئلة مخصصة بعد</p>';
+  list.querySelectorAll('[data-cid]').forEach(b =>
+    b.addEventListener('click', () => {
+      STATE.customQuestions = (STATE.customQuestions||[]).filter(q=>q.id!==b.dataset.cid);
+      save(); renderCustomQuestions();
+    })
+  );
+}
+function addCustomQuestion() {
+  const q = document.getElementById('cq-text').value.trim();
+  const opts = ['a','b','c','d'].map(x => document.getElementById('cq-'+x).value.trim());
+  const correct = parseInt(document.getElementById('cq-correct').value);
+  if (!q) { toast('✏️ اكتب السؤال أولاً'); return; }
+  if (opts.some(o=>!o)) { toast('⚠️ أكمل كل الخيارات'); return; }
+  if (!STATE.customQuestions) STATE.customQuestions = [];
+  STATE.customQuestions.push({id:'cq_'+Date.now(), q, o:opts, a:correct, c:'مخصص', p:15});
+  save();
+  document.getElementById('cq-text').value = '';
+  ['a','b','c','d'].forEach(x => { document.getElementById('cq-'+x).value = ''; });
+  renderCustomQuestions();
+  toast('✅ تم إضافة السؤال!');
+}
+
+// ============================================================
+// EID CHECK
+// ============================================================
+function checkEidNotif() {
+  if (STATE.eidConfirmed || STATE.eidModalShown) return;
+  const td = todayData();
+  if (!td) return;
+  const now = new Date();
+  const day29 = STATE.timetable.find(d => d.ramadanDay === 29);
+  if (!day29) return;
+  const isDay29or30 = td.ramadanDay === 29 || td.ramadanDay === 30;
+  if (!isDay29or30) return;
+  const eightPm = new Date(day29.dateISO + 'T20:00:00');
+  if (now >= eightPm) {
+    STATE.eidModalShown = true; save();
+    showModal('modal-eid-q');
+  }
+}
+function answerEid(yes) {
+  closeModal('modal-eid-q');
+  STATE.eidTomorrow = yes;
+  STATE.eidConfirmed = true;
+  if (yes) {
+    STATE.ramadanDays = 29;
+    save();
+    showEidCelebration();
+  } else {
+    STATE.ramadanDays = 30;
+    save();
+    toast('🌙 نكمل صيام غداً — اليوم الثلاثين!');
+  }
+}
+function showEidCelebration() {
+  const profiles = STATE.profiles;
+  const winner = [...profiles].sort((a,b)=>(b.points||0)-(a.points||0))[0];
+  if (winner) {
+    document.getElementById('winner-avatar').textContent = winner.avatar;
+    document.getElementById('winner-name').textContent = winner.name;
+    document.getElementById('winner-pts').textContent = (winner.points||0) + ' نقطة';
+  }
+  showModal('modal-eid-cel');
+  confetti(); setTimeout(confetti, 800); setTimeout(confetti, 1600);
+}
+
+// ============================================================
+// MODALS
+// ============================================================
+function showModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('hidden');
+}
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('hidden');
+}
+
+// ============================================================
+// TOAST & CONFETTI
+// ============================================================
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function confetti() {
+  const colors = ['#f0b429','#38c9b0','#e85d75','#9b59b6','#3498db','#2ecc71'];
+  for (let i = 0; i < 40; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-p';
+    el.style.cssText = `
+      left:${Math.random()*100}vw;
+      top:-10px;
+      width:${6+Math.random()*8}px;
+      height:${6+Math.random()*8}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${1.5+Math.random()*2}s;
+      animation-delay:${Math.random()*0.5}s;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+}
+
+// ============================================================
+// NOTIFICATIONS
+// ============================================================
+async function requestNotif() {
+  if (!('Notification' in window)) { toast('⚠️ المتصفح لا يدعم التنبيهات'); return; }
+  const perm = await Notification.requestPermission();
+  notifGranted = perm === 'granted';
+  if (notifGranted) { toast('✅ تم تفعيل التنبيهات!'); document.getElementById('notif-prompt').classList.add('hidden'); }
+  else toast('❌ تم رفض التنبيهات');
+}
+
+// ============================================================
+// PWA INSTALL
+// ============================================================
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); installPrompt = e;
+  document.getElementById('install-btn')?.classList.remove('hidden');
+});
+function installPWA() {
+  if (installPrompt) installPrompt.prompt();
+  else toast('ℹ️ اضغط "إضافة إلى الشاشة الرئيسية"');
+}
+
+// ============================================================
+// SERVICE WORKER
+// ============================================================
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+
+// ============================================================
+// INIT & EVENT WIRING
+// ============================================================
+async function init() {
+  load();
+  applyTheme(STATE.theme || 'dark');
+  await loadTT();
+  loadQuiz(); // Non-blocking background load
+
+  if (Notification.permission === 'granted') notifGranted = true;
+
+  // Wire ALL buttons here — no onclick attributes needed
+  document.getElementById('btn-start-new').addEventListener('click', () => {
+    initSetup(); showScreen('setup');
+  });
+  document.getElementById('btn-theme-toggle').addEventListener('click', () => showModal('modal-theme'));
+  document.getElementById('install-btn')?.addEventListener('click', installPWA);
+  document.getElementById('btn-back-welcome').addEventListener('click', () => showScreen('welcome'));
+  document.getElementById('btn-step0-next').addEventListener('click', () => {
+    const name = document.getElementById('setup-name').value.trim();
+    const age = parseInt(document.getElementById('setup-age').value);
+    if (!name || name.length < 1) { toast('✏️ اكتب اسمك أولاً'); return; }
+    if (!age || age < 3 || age > 16) { toast('🔢 اكتب عمرك بين 3 و 16'); return; }
+    setupData.name = name.substring(0, 30);
+    setupData.age = age;
+    showSetupStep(1);
+  });
+  document.getElementById('btn-step1-next').addEventListener('click', () => showSetupStep(2));
+  document.getElementById('btn-step2-next').addEventListener('click', () => showSetupStep(3));
+  document.getElementById('btn-step3-next').addEventListener('click', () => {
+    const plan = genPlan(setupData.age, setupData.diff);
+    document.getElementById('sl-dhuhr').value = plan.dhuhrDays;
+    document.getElementById('sl-asr').value = plan.asrDays;
+    document.getElementById('sl-maghrib').value = plan.maghribDays;
+    ['dhuhr','asr','maghrib'].forEach(id => {
+      const lbl = document.getElementById('lbl-'+id);
+      if (lbl) lbl.textContent = plan[id+'Days'] + ' يوم';
+    });
+    document.getElementById('total-info').textContent = `✅ المجموع: ${plan.dhuhrDays+plan.asrDays+plan.maghribDays} يوماً`;
+    showSetupStep(4);
+  });
+  document.getElementById('btn-step4-next').addEventListener('click', createProfile);
+
+  // Nav
+  document.querySelectorAll('.nav-btn[data-screen]').forEach(b =>
+    b.addEventListener('click', () => showScreen(b.dataset.screen))
+  );
+  document.getElementById('nav-settings').addEventListener('click', () => showModal('modal-theme'));
+
+  // Home buttons
+  document.getElementById('btn-notif').addEventListener('click', requestNotif);
+  document.getElementById('btn-quiz').addEventListener('click', startQuiz);
+  document.getElementById('btn-toggle-night').addEventListener('click', () =>
+    applyTheme(STATE.theme === 'dark' ? 'light' : 'dark')
+  );
+  document.getElementById('btn-to-cert').addEventListener('click', () => showScreen('certificate'));
+  document.getElementById('btn-to-parent').addEventListener('click', () => showScreen('parent'));
+  document.getElementById('btn-claim-maghrib').addEventListener('click', claimMaghrib);
+
+  // Modal: ate
+  document.querySelectorAll('#modal-ate [data-reason]').forEach(b =>
+    b.addEventListener('click', () => confirmAte(b.dataset.reason))
+  );
+  document.getElementById('btn-cancel-ate').addEventListener('click', () => closeModal('modal-ate'));
+
+  // Modal: chest
+  document.getElementById('btn-close-chest').addEventListener('click', () => closeModal('modal-chest'));
+
+  // Modal: theme
+  document.getElementById('btn-close-theme').addEventListener('click', () => closeModal('modal-theme'));
+
+  // Eid modals
+  document.getElementById('btn-eid-q-yes').addEventListener('click', () => answerEid(true));
+  document.getElementById('btn-eid-q-no').addEventListener('click', () => answerEid(false));
+  document.getElementById('btn-eid-cert').addEventListener('click', () => { closeModal('modal-eid-cel'); showScreen('certificate'); });
+  document.getElementById('btn-eid-close').addEventListener('click', () => closeModal('modal-eid-cel'));
+
+  // Certificate
+  document.getElementById('btn-cert-back').addEventListener('click', () => showScreen('home'));
+
+  // Quiz
+  document.getElementById('btn-quiz-back').addEventListener('click', () => showScreen('home'));
+
+  // Parent
+  document.getElementById('btn-parent-back').addEventListener('click', () => showScreen('home'));
+  document.getElementById('btn-check-pin').addEventListener('click', checkPin);
+  document.getElementById('math-answer').addEventListener('keydown', e => { if (e.key === 'Enter') checkPin(); });
+  document.getElementById('btn-save-timetable').addEventListener('click', saveTimetable);
+  document.getElementById('btn-add-cq').addEventListener('click', addCustomQuestion);
+  document.getElementById('btn-eid-yes').addEventListener('click', () => answerEid(true));
+  document.getElementById('btn-eid-no').addEventListener('click', () => answerEid(false));
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    if (window.confirm('هل أنت متأكد من إعادة التعيين؟')) resetMonth();
+  });
+
+  // Add profile
+  document.getElementById('btn-add-profile').addEventListener('click', () => {
+    initSetup(); showScreen('setup');
+  });
+
+  // Cert generate all
+  document.getElementById('btn-cert-gen-all').addEventListener('click', () => showScreen('profiles'));
+
+  // Existing profiles on welcome
+  renderExistingProfiles();
+
+  // Route
+  if (!STATE.profiles.length) {
+    showScreen('welcome');
+  } else {
+    if (!STATE.currentId) STATE.currentId = STATE.profiles[0].id;
+    showScreen('home');
+    startTimers();
+  }
+
+  // Notification prompt
+  setTimeout(() => {
+    if (typeof Notification !== 'undefined' && Notification.permission === 'default' && STATE.profiles.length > 0) {
+      document.getElementById('notif-prompt').classList.remove('hidden');
+    }
+  }, 3000);
+}
+
+function renderExistingProfiles() {
+  const el = document.getElementById('existing-profiles');
+  if (!el) return;
+  if (!STATE.profiles.length) { el.innerHTML = ''; return; }
+  el.innerHTML = STATE.profiles.map(p =>
+    `<button class="existing-profile-btn" data-pid="${p.id}">
+      <span style="font-size:2rem">${p.avatar}</span>
+      <div style="flex:1;text-align:right">
+        <div class="bold">${p.name}</div>
+        <div class="text-xs text-muted">${p.points||0} نقطة • ${getLevel(p.points||0).name}</div>
+      </div>
+      <span style="color:var(--gold);font-weight:700">▶</span>
+    </button>`
+  ).join('');
+  el.querySelectorAll('[data-pid]').forEach(b =>
+    b.addEventListener('click', () => {
+      STATE.currentId = b.dataset.pid;
+      save();
+      showScreen('home');
+      startTimers();
+    })
+  );
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
